@@ -16,12 +16,12 @@ fn main() {
                     let out_sz:  u8 = if sz_i == 0 { 32 } else { 100 };
                     let budget = if budget_ok == 1 { 128 } else { 64 };
                     let buf: u8[14] = [props, 0, dict_b1, 0, 0, out_sz, 0, 0, 0, 0, 0, 0, 0, 0xff];
-                    let expected = p_i < 3 && dict_ok == 1 && (out_sz as i64) <= budget;
+                    let expected = p_i < 3 && dict_ok == 1 && out_sz <= budget;
                     var hdr = archive_lzma::LzmaHeader { .. };
                     let rc = archive_lzma::decode_bytes(buf, budget, hdr);
                     let actual = rc == 0;
                     let post = if expected {
-                        hdr.unpacked_size == (out_sz as i64) && hdr.dict_size == 4096
+                        hdr.unpacked_size == out_sz && hdr.dict_size == 4096
                     } else {
                         hdr.dict_size == 0 && rc != 0
                     };

@@ -16,5 +16,14 @@ fn main() {
 
     // Output budget exceeded rejected
     assert(archive_lzma::decode_bytes(good, 64, hdr) == 4);
+
+    // Truncated header, invalid dict_size & diagnostics
+    let short_h: u8[4] = [93, 0, 0, 1];
+    assert(archive_lzma::decode_bytes(short_h, 256, hdr) == 1);
+    var bad_d = good;
+    bad_d[3] = 0;
+    assert(archive_lzma::decode_bytes(bad_d, 256, hdr) == 3);
+    assert(archive_lzma::lzma_diagnostic(3) == "invalid_dict_size");
+    assert(archive_lzma::lzma_diagnostic(4) == "budget_exceeded");
     print("E2E OK");
 }
