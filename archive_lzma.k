@@ -1,7 +1,7 @@
 namespace archive_lzma;
 
 import std;
-import .internal.core;
+import .internal.archive_lzma_core;
 
 struct LzmaHeader {
     lc:            i64 = 0,
@@ -29,13 +29,13 @@ fn decode_bytes(src: const u8[:], max_out: i64, out: LzmaHeader&) -> i64 {
     if props >= 225 {
         return 2;
     }
-    let lc, lp, pb = core::decode_props(props);
-    let dict_sz = core::read_le32(src, 1);
+    let lc, lp, pb = archive_lzma_core::decode_props(props);
+    let dict_sz = archive_lzma_core::read_le32(src, 1);
     if dict_sz < 4096 || dict_sz > 67108864 {
         return 3;
     }
-    let out_sz = core::read_le32(src, 5);
-    let hi_sz = core::read_le32(src, 9);
+    let out_sz = archive_lzma_core::read_le32(src, 5);
+    let hi_sz = archive_lzma_core::read_le32(src, 9);
     if hi_sz != 0 || out_sz < 0 || out_sz > max_out {
         return 4;
     }

@@ -1,4 +1,4 @@
-namespace core;
+namespace archive_lzma_core;
 
 import std;
 
