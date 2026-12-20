@@ -1,6 +1,6 @@
 # k-archive-lzma
 
-K0292 · 字典压缩 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0292 · 字典压缩 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 LZMA (.lzma) 13 字节头解析（校验 props < 225 解码 lc/lp/pb、字典大小与输出大小）及受限滑动窗口解码，严防解压炸弹。
 
@@ -11,7 +11,7 @@ LZMA (.lzma) 13 字节头解析（校验 props < 225 解码 lc/lp/pb、字典大
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import archive_lzma;`：
 
 ```sh
-k add kense-labs/k-archive-lzma --version "^0.1.0"
+k add kense-labs/k-archive-lzma --version "^0.1.1"
 k lock
 k audit
 ```
