@@ -12,7 +12,7 @@ struct LzmaHeader {
     payload_bytes: i64 = 0,
 }
 
-fn lzma_diagnostic(rc: i64) -> const u8[:] {
+inline fn lzma_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "truncated_header"; }
     if rc == 2 { return "invalid_props"; }
@@ -20,7 +20,7 @@ fn lzma_diagnostic(rc: i64) -> const u8[:] {
     return "budget_exceeded";
 }
 
-fn decode_bytes(src: const u8[:], max_out: i64, out: LzmaHeader&) -> i64 {
+inline fn decode_bytes(src: const u8[:], max_out: i64, out: LzmaHeader&) -> i64 {
     out = LzmaHeader { .. };
     if src.len < 13 {
         return 1;
