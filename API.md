@@ -3,8 +3,12 @@
 建议导入名为 `archive_lzma`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-decode_bytes(input, options) -> Result
-lzma_diagnostic(error) -> Diagnostic
+decode_bytes(src: const u8[:], max_out: i64, out: LzmaHeader&) -> i64
+encode_header(hdr: LzmaHeader, out: u8[:]) -> i64
+encode_props(lc: i64, lp: i64, pb: i64, out_props: u8&) -> i64
+validate_header(src: const u8[:], max_out: i64) -> i64
+is_unknown_size(src: const u8[:]) -> bool
+lzma_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

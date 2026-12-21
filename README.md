@@ -8,7 +8,7 @@ English | [简体中文](README.zh-CN.md)
 
 ## Overview
 
-LZMA (.lzma) 13 字节头解析（校验 props < 225 解码 lc/lp/pb、字典大小与输出大小）及受限滑动窗口解码，严防解压炸弹。
+LZMA (.lzma) 13 字节头编解码与校验器（支持 `decode_bytes`、`encode_header`、`encode_props`、`validate_header`、`is_unknown_size`，校验 props < 225 解码 lc/lp/pb、字典大小与输出大小），严防解压炸弹。
 
 ## Architecture
 

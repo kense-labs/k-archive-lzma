@@ -2,6 +2,17 @@
 
 All notable changes to `k-archive-lzma` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- `encode_props` to encode `(lc, lp, pb)` into the 1-byte LZMA properties byte.
+- `encode_header` to serialize a 13-byte `.lzma` header.
+- `validate_header` to validate a `.lzma` header against an output budget.
+- `is_unknown_size` to detect the standard `0xffffffffffffffff` unknown-size sentinel.
+
+### Changed
+- Replaced modulo operations in `decode_props` with multiply-subtract.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

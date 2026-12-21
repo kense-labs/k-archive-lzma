@@ -31,4 +31,16 @@ fn main() {
             }
         }
     }
+    var enc: u8[13] = [0; 13];
+    var dec = archive_lzma::LzmaHeader { .. };
+    let h_in = archive_lzma::LzmaHeader { lc: 3, lp: 0, pb: 2, dict_size: 65536, unpacked_size: 128, payload_bytes: 0 };
+    let erc = archive_lzma::encode_header(h_in, enc);
+    let vrc = archive_lzma::validate_header(enc, 256);
+    let drc = archive_lzma::decode_bytes(enc, 256, dec);
+    let unk: u8[13] = [93, 0, 0, 1, 0, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff];
+    let rt_ok = erc == 0 && vrc == 0 && drc == 0 &&
+                dec.lc == 3 && dec.lp == 0 && dec.pb == 2 &&
+                dec.dict_size == 65536 && dec.unpacked_size == 128 &&
+                !archive_lzma::is_unknown_size(enc) && archive_lzma::is_unknown_size(unk);
+    law(idx, true, erc == 0 && drc == 0, rt_ok);
 }
