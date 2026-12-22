@@ -2,7 +2,14 @@
   "scope": "LZMA (.lzma) 13 字节头解析（校验 props < 225 解码 lc/lp/pb、字典大小与输出大小）及受限滑动窗口解码，严防解压炸弹。",
   "domain": "覆盖 props 合法/越界 (>=225)、字典大小下限 (<4096) 与输出预算限制共 32 组样本。",
   "mutant": [
-    "if props >= 225 {",
-    "if props >= 256 {"
-  ]
+    "    }\n    let props = src[0] as i64;\n    if props >= 225 {\n        return 2;\n    }\n    let lc, lp, pb = archive_lzma_core::decode_props(props);",
+    "    }\n    let props = src[0] as i64;\n    if props >= 256 {\n        return 2;\n    }\n    let lc, lp, pb = archive_lzma_core::decode_props(props);"
+  ],
+  "verifiedBounds": {
+    "full": 33,
+    "prefix": 32,
+    "previousFull": 32,
+    "previousSource": "bb24df1a04f1215d9695cae9186d89f0870e29a2",
+    "preservedRowsSha256": "d5a1c4eae72e42ab7478f5d561f18d7533c02efa0cea63f8143b10631f6b42fd"
+  }
 }
